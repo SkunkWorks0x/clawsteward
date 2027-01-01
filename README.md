@@ -58,9 +58,11 @@ node dist/index.js score <AGENT_ID>
 # Generate report
 node dist/index.js scan --agent <AGENT_ID> --report
 
-# Launch dashboard
-cd dashboard && pnpm install && pnpm dev
+# Launch the dashboard after creating the default CLI database
+cd dashboard && pnpm install && STEWARD_DB_PATH="$PWD/../steward.db" pnpm dev
 ```
+
+If you used `--db`, set `STEWARD_DB_PATH` to the same absolute file path when starting the dashboard.
 
 ## MCP Integration
 
@@ -76,16 +78,15 @@ ClawSteward exposes an MCP server (stdio transport) with 5 tools:
 
 ### MCP Client Configuration
 
-Add ClawSteward to any MCP-compatible client:
+Use absolute paths to the CLI and the same database file in your MCP client.
 
 ```json
 {
   "mcpServers": {
     "clawsteward": {
       "command": "node",
-      "args": ["dist/index.js", "serve"],
+      "args": ["/path/to/clawsteward/dist/index.js", "--db", "/path/to/clawsteward/steward.db", "serve"],
       "env": {
-        "STEWARD_DB_PATH": "./data/clawsteward.db",
         "HELIUS_API_KEY": "your-helius-key"
       }
     }
